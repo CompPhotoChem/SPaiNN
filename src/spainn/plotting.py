@@ -168,7 +168,10 @@ class PlotMAE:
                     struc[prop if prop != "smooth_nacs" else "nacs"].numpy()
                     for struc in structure
                 ]
-            ).squeeze()
+            )
+
+            if prop == 'energy':
+                ref[prop] = ref[prop].squeeze(axis=1)
 
             if prop in ['smooth_nacs', 'nacs', 'dipoles']:
                 ref[prop], pred[prop] = self._phase_correction(
